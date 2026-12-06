@@ -55,6 +55,16 @@ class CollectionTests(unittest.TestCase):
                 self.assertTrue(root.resolve() in target.parents and target.is_file(),
                                 f'{md}: {link}')
 
+    def test_shared_license_on_fresh_update(self):
+        notice = (ROOT / "LICENSE").read_bytes()
+        self.assertFalse(list((ROOT / "skills").glob("*/LICENSE-ST-Image")))
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "skills"
+            cli(UPDATE, "--local", "--destination", str(dest))
+            for name in SKILLS:
+                copies = [p for p in (dest / name).glob("LICENSE*") if p.read_bytes() == notice]
+                self.assertEqual(len(copies), 1, name)
+
     def test_checkout_references(self):
         self.check_links(ROOT)
 

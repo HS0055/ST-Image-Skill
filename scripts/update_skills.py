@@ -60,7 +60,7 @@ def make_stage(skill, dest):
     stage = Path(tempfile.mkdtemp(prefix=".st-image-stage-", dir=dest))
     try:
         for item in skill["items"]:
-            source = skill["source"] / item
+            source = skill.get("sources", {}).get(item, skill["source"] / item)
             if source.is_dir():
                 shutil.copytree(source, stage / item, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
             else:

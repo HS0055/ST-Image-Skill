@@ -53,6 +53,14 @@ SKILLS = {
 }
 
 
+# Share one license in the checkout and bundle it with each installed skill.
+for skill in SKILLS.values():
+    skill["sources"] = {
+        item: ROOT / "LICENSE" if item == "LICENSE-ST-Image" else skill["source"] / item
+        for item in skill["items"]
+    }
+
+
 def install(names, destination, lang="en"):
     # Check the whole request first: --all must not partially overwrite a copy.
     for name in names:
@@ -61,7 +69,7 @@ def install(names, destination, lang="en"):
             raise FileExistsError(f"Already exists: {target}. Back it up and move it, or install only missing skills." if lang == "en" else f"Արդեն գոյություն ունի՝ {target}։ Պահուստավորեք կամ ընտրեք միայն բացակայող գործիքները։")
         skill = SKILLS[name]
         for item in skill["items"]:
-            source = skill["source"] / item
+            source = skill["sources"][item]
             if not source.exists():
                 raise FileNotFoundError(f"Missing skill file: {source}" if lang == "en" else f"Ֆայլը բացակայում է՝ {source}")
 
@@ -72,7 +80,7 @@ def install(names, destination, lang="en"):
         target.mkdir()
         try:
             for item in skill["items"]:
-                source = skill["source"] / item
+                source = skill["sources"][item]
                 if source.is_dir():
                     shutil.copytree(source, target / item, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
                 else:
