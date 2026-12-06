@@ -10,6 +10,15 @@ Turn a photo, pet, or existing character into a recognisable animated sticker pa
 
 Upload an authorized photo or character reference. Choose a style and a theme, then review a few character and motion samples before requesting the full pack. Existing characters retain their style unless you request a change.
 
+## Visual examples
+
+Both stickers loop on a transparent 320 × 320 canvas. Open either GIF to inspect the motion.
+
+| **Kitten greeting** | **Fox hug** |
+| :---: | :---: |
+| [![Kitten greeting](../previews/examples/wave.gif)](../previews/examples/wave.gif) | [![Fox hug](../previews/examples/hug.gif)](../previews/examples/hug.gif) |
+| The kitten lifts a paw, waves twice and returns to its starting pose. | The fox raises a heart, squeezes it and winks as the loop restarts. |
+
 ## 🚀 How to use
 
 1. Follow the [installation guide](installation.md) and install `st-image-portrait-gif-stickers`. Open a new Codex conversation.

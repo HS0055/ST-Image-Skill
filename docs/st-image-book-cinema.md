@@ -10,6 +10,15 @@ Imagine a book as a cinematic poster, inspired by its characters, themes and ima
 
 Provide the book title and author, or a passage or summary, and describe the scene, idea or character to focus on. You can ask for a concept, prompt or image and specify whether to avoid spoilers.
 
+## Visual examples
+
+These two original stories use different ways to show a memory or a hidden world without revealing the ending.
+
+| **The Drowned Library** | **Borrowed Minutes** |
+| :---: | :---: |
+| [![The Drowned Library](../previews/examples/library.jpg)](../previews/examples/library.jpg) | [![Borrowed Minutes](../previews/examples/orchard.jpg)](../previews/examples/orchard.jpg) |
+| A returned book leads back to a flooded library. The waterline reveals the shelves beneath the boat. | In an orchard where each pear holds a memory, the last fruit reveals a grandmother laughing. |
+
 ## 🚀 How to use
 
 1. Follow the [installation guide](installation.md) and install `st-image-book-cinema`. Open a new Codex conversation.

@@ -24,15 +24,17 @@ python3 scripts/install_skills.py --all --lang hy
 
 ## Ո՞ր գործիքն ընտրել
 
-| Գործիք | Ինչի համար է |
-| --- | --- |
-| `$st-image-xhs-design` | Սոցիալական ցանցերի կարուսելներ՝ կոլաժով, մինիմալիստական ձևավորմամբ կամ խոշոր տառերով։ |
-| `$st-image-versatile-cover-designer` | Լուսանկարից շապիկ ստանալու համար ընտրեք [99 ոճերից](skills/st-image-versatile-cover-designer/references/style-catalog.md) մեկը։ |
-| `$st-image-cinematic-poster` | Ֆիլմի համար ընտրեք [36 դասավորություններից](skills/st-image-cinematic-poster/references/layouts.md) մեկը։ |
-| `$st-image-book-cinema` | Գրքի կամ հատվածի հիման վրա ստեղծեք կինոազդագիր՝ առանց ավարտը բացահայտելու։ |
-| `$st-image-portrait-gif-stickers` | Ստեղծեք շարժական GIF պիտակներ՝ ընտրելով 12 ոճերից ու 6 թեմաներից։ |
-| `$st-image-pet-new-year-portrait` | Կցեք ձեր ընտանի կենդանու լուսանկարը՝ տոնական դիմանկարների շարք ստանալու համար։ |
-| `$st-image-wechat-red-packet-cover` | Ձևավորեք WeChat-ի նվերի ծրարը և ստուգեք այն նախքան արտահանումը։ |
+Սեղմեք նկարի վրա՝ այն մեծացնելու համար։ Գործիքի անունը բացում է ուղեցույցը։
+
+| Գործիք | Ինչի համար է | Օրինակ 1 | Օրինակ 2 |
+| --- | --- | :---: | :---: |
+| [`$st-image-xhs-design`](docs/st-image-xhs-design.md) | Սոցիալական ցանցերի կարուսելներ՝ կոլաժով, մինիմալիստական ձևավորմամբ կամ խոշոր տառերով։ | [<img src="previews/examples/skate.jpg" width="58" alt="Սքեյթ Երևանում">](previews/examples/skate.jpg) | [<img src="previews/examples/sorbet.jpg" width="58" alt="Ծիրանի սորբետ">](previews/examples/sorbet.jpg) |
+| [`$st-image-versatile-cover-designer`](docs/st-image-versatile-cover-designer.md) | Լուսանկարից շապիկ ստանալու համար ընտրեք [99 ոճերից](skills/st-image-versatile-cover-designer/references/style-catalog.md) մեկը։ | [<img src="previews/examples/tidal.jpg" width="58" alt="Ափագիծ">](previews/examples/tidal.jpg) | [<img src="previews/examples/pip.jpg" width="58" alt="Ամառային թողարկում">](previews/examples/pip.jpg) |
+| [`$st-image-cinematic-poster`](docs/st-image-cinematic-poster.md) | Ֆիլմի համար ընտրեք [36 դասավորություններից](skills/st-image-cinematic-poster/references/layouts.md) մեկը։ | [<img src="previews/examples/molt.jpg" width="58" alt="Թիթեռի ուրվագիծ">](previews/examples/molt.jpg) | [<img src="previews/examples/last-stop.jpg" width="58" alt="Վերջին կանգառը">](previews/examples/last-stop.jpg) |
+| [`$st-image-book-cinema`](docs/st-image-book-cinema.md) | Գրքի կամ հատվածի հիման վրա ստեղծեք կինոազդագիր՝ առանց ավարտը բացահայտելու։ | [<img src="previews/examples/library.jpg" width="58" alt="Ջրասույզ գրադարանը">](previews/examples/library.jpg) | [<img src="previews/examples/orchard.jpg" width="58" alt="Փոխառված րոպեներ">](previews/examples/orchard.jpg) |
+| [`$st-image-portrait-gif-stickers`](docs/portrait-gif-stickers.md) | Ստեղծեք շարժական GIF պիտակներ՝ ընտրելով 12 ոճերից ու 6 թեմաներից։ | [<img src="previews/examples/wave.gif" width="58" alt="Կատվի ողջույնը">](previews/examples/wave.gif) | [<img src="previews/examples/hug.gif" width="58" alt="Աղվեսը սրտիկով">](previews/examples/hug.gif) |
+| [`$st-image-pet-new-year-portrait`](docs/st-image-pet-new-year-portrait.md) | Կցեք ձեր ընտանի կենդանու լուսանկարը՝ տոնական դիմանկարների շարք ստանալու համար։ | [<img src="previews/examples/envelope.jpg" width="58" alt="Կարմիր ֆոն">](previews/examples/envelope.jpg) | [<img src="previews/examples/bauble.jpg" width="58" alt="Սպիտակ ֆոն">](previews/examples/bauble.jpg) |
+| [`$st-image-wechat-red-packet-cover`](docs/st-image-wechat-red-packet-cover.md) | Ձևավորեք WeChat-ի նվերի ծրարը և ստուգեք այն նախքան արտահանումը։ | [<img src="previews/examples/koi.jpg" width="58" alt="Ոսկեգույն ձկներ">](previews/examples/koi.jpg) | [<img src="previews/examples/cranes.jpg" width="58" alt="Կռունկներ">](previews/examples/cranes.jpg) |
 
 ## Լեզուն և թարմացումները
 

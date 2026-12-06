@@ -10,6 +10,15 @@ Turn a portrait, pet, landscape, product or other photo into a creative cover.
 
 Upload a photo and choose a numbered style from 01–99, or ask for recommendations. Specify the title, language, intended use and aspect ratio if needed.
 
+## Visual examples
+
+Compare how the photo and title share the page in two numbered styles.
+
+| **TIDAL · Style 07** | **PIP · Style 12** |
+| :---: | :---: |
+| [![TIDAL · Style 07](../previews/examples/tidal.jpg)](../previews/examples/tidal.jpg) | [![PIP · Style 12](../previews/examples/pip.jpg)](../previews/examples/pip.jpg) |
+| A diagonal shoreline separates the black masthead from the orange kayak. | A small sorbet photo and a widely spaced title share a cobalt field. |
+
 ## 🖼️ Preview gallery
 
 Click any preview to see the full image.

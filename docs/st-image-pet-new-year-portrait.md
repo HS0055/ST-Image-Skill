@@ -10,6 +10,15 @@ Turn pet photos into festive portraits for Lunar New Year or a zodiac theme.
 
 Upload at least one clear front-facing or near-front-facing pet photo. Optionally add side views, preferred clothing, props, background and zodiac theme. Ask for a nine-image preview first if you want to select poses before generating individual portraits.
 
+## Visual examples
+
+These two studio setups use the same AI-generated kitten as a reference.
+
+| **Red studio** | **White studio** |
+| :---: | :---: |
+| [![Red studio](../previews/examples/envelope.jpg)](../previews/examples/envelope.jpg) | [![White studio](../previews/examples/bauble.jpg)](../previews/examples/bauble.jpg) |
+| The kitten peeks out of a velvet envelope beneath a hanging gold star. | The same kitten reaches for a gold ornament. Its blue eyes, cream coat and red bow tie carry over. |
+
 ## 🖼️ Preview gallery
 
 Click any preview to see the full image.

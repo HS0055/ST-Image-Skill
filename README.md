@@ -24,15 +24,17 @@ To install only the carousel skill, replace the last command with `python3 scrip
 
 ## Choose a skill
 
-| Task | Command | What you can choose |
-| --- | --- | --- |
-| [Social carousels](docs/st-image-xhs-design.md) | `$st-image-xhs-design` | Scrapbook, minimal product or bold type, with a preview before final pages. |
-| [Creative covers](docs/st-image-versatile-cover-designer.md) | `$st-image-versatile-cover-designer` | Select from 99 numbered styles or ask for a recommendation. |
-| [Film posters](docs/st-image-cinematic-poster.md) | `$st-image-cinematic-poster` | Choose one of 36 compositions for a concept, prompt or finished poster. |
-| [Books to cinema](docs/st-image-book-cinema.md) | `$st-image-book-cinema` | Start with a book or a passage and decide how much to reveal. |
-| [Animated stickers](docs/portrait-gif-stickers.md) | `$st-image-portrait-gif-stickers` | Combine 12 styles with six chat themes and export looping GIFs. |
-| [Festive pet portraits](docs/st-image-pet-new-year-portrait.md) | `$st-image-pet-new-year-portrait` | Request a contact sheet or individual portraits using your pet’s photos. |
-| [WeChat red packets](docs/st-image-wechat-red-packet-cover.md) | `$st-image-wechat-red-packet-cover` | Choose from 36 directions, inspect a mockup and export the upload image. |
+Select a thumbnail to see the larger image or open the guide for notes on each example.
+
+| Task | Command | What you can choose | Example 1 | Example 2 |
+| --- | --- | --- | :---: | :---: |
+| [Social carousels](docs/st-image-xhs-design.md) | `$st-image-xhs-design` | Scrapbook, minimal product or bold type, with a preview before final pages. | [<img src="previews/examples/skate.jpg" width="58" alt="Yerevan skate cover">](previews/examples/skate.jpg) | [<img src="previews/examples/sorbet.jpg" width="58" alt="Apricot sorbet">](previews/examples/sorbet.jpg) |
+| [Creative covers](docs/st-image-versatile-cover-designer.md) | `$st-image-versatile-cover-designer` | Select from 99 numbered styles or ask for a recommendation. | [<img src="previews/examples/tidal.jpg" width="58" alt="TIDAL · Style 07">](previews/examples/tidal.jpg) | [<img src="previews/examples/pip.jpg" width="58" alt="PIP · Style 12">](previews/examples/pip.jpg) |
+| [Film posters](docs/st-image-cinematic-poster.md) | `$st-image-cinematic-poster` | Choose one of 36 compositions for a concept, prompt or finished poster. | [<img src="previews/examples/molt.jpg" width="58" alt="MOLT · Layout 33">](previews/examples/molt.jpg) | [<img src="previews/examples/last-stop.jpg" width="58" alt="The Last Stop · Layout 21">](previews/examples/last-stop.jpg) |
+| [Books to cinema](docs/st-image-book-cinema.md) | `$st-image-book-cinema` | Start with a book or a passage and decide how much to reveal. | [<img src="previews/examples/library.jpg" width="58" alt="The Drowned Library">](previews/examples/library.jpg) | [<img src="previews/examples/orchard.jpg" width="58" alt="Borrowed Minutes">](previews/examples/orchard.jpg) |
+| [Animated stickers](docs/portrait-gif-stickers.md) | `$st-image-portrait-gif-stickers` | Combine 12 styles with six chat themes and export looping GIFs. | [<img src="previews/examples/wave.gif" width="58" alt="Kitten greeting">](previews/examples/wave.gif) | [<img src="previews/examples/hug.gif" width="58" alt="Fox hug">](previews/examples/hug.gif) |
+| [Festive pet portraits](docs/st-image-pet-new-year-portrait.md) | `$st-image-pet-new-year-portrait` | Request a contact sheet or individual portraits using your pet’s photos. | [<img src="previews/examples/envelope.jpg" width="58" alt="Red studio">](previews/examples/envelope.jpg) | [<img src="previews/examples/bauble.jpg" width="58" alt="White studio">](previews/examples/bauble.jpg) |
+| [WeChat red packets](docs/st-image-wechat-red-packet-cover.md) | `$st-image-wechat-red-packet-cover` | Choose from 36 directions, inspect a mockup and export the upload image. | [<img src="previews/examples/koi.jpg" width="58" alt="Gold koi · Style 01">](previews/examples/koi.jpg) | [<img src="previews/examples/cranes.jpg" width="58" alt="Porcelain cranes · Style 02">](previews/examples/cranes.jpg) |
 
 ## Explore the layouts
 

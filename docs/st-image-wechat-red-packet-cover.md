@@ -10,6 +10,15 @@ Design a custom static cover for a WeChat red packet, then preview and export it
 
 Describe the theme, colors and optional greeting, or provide a reference photo. Review the original cover first, then inspect the simulated WeChat layout, make adjustments and export.
 
+## Visual examples
+
+These are examples of the cover artwork before the WeChat interface is added. Preview the overlay before exporting.
+
+| **Gold koi · Style 01** | **Porcelain cranes · Style 02** |
+| :---: | :---: |
+| [![Gold koi · Style 01](../previews/examples/koi.jpg)](../previews/examples/koi.jpg) | [![Porcelain cranes · Style 02](../previews/examples/cranes.jpg)](../previews/examples/cranes.jpg) |
+| Two fish frame a clear red center for the greeting and controls. | Blue reeds and cranes sit along the edges, leaving a pale area for the interface. |
+
 ## 🚀 How to use
 
 1. Follow the [installation guide](installation.md) and install `st-image-wechat-red-packet-cover`. Open a new Codex conversation.

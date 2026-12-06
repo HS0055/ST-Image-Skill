@@ -10,6 +10,15 @@ Turn text and imagery into a coordinated cover and post pages for Xiaohongshu, a
 
 Choose scrapbook collage, minimal product, or bold color and type. Provide your text and your own images, or request AI illustration. Review the nine-image preview and page copy before generating individual pages.
 
+## Visual examples
+
+These Armenian covers show two ways to open a carousel. Choose a cover before building the rest of the slides.
+
+| **Yerevan skate cover** | **Apricot sorbet** |
+| :---: | :---: |
+| [![Yerevan skate cover](../previews/examples/skate.jpg)](../previews/examples/skate.jpg) | [![Apricot sorbet](../previews/examples/sorbet.jpg)](../previews/examples/sorbet.jpg) |
+| A cutout skater overlaps a hot pink backdrop beneath a two-line Armenian headline. | A full-page food photo leaves space for a short headline and a bright ingredient label. |
+
 ## Layout guides
 
 | [Scrapbook](../skills/st-image-xhs-design/styles/scrapbook/STYLE.md) | [Minimal product](../skills/st-image-xhs-design/styles/minimal-product/STYLE.md) | [Bold type](../skills/st-image-xhs-design/styles/bold-color/STYLE.md) |

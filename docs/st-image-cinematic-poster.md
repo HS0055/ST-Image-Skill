@@ -10,6 +10,15 @@ Develop a cinematic poster concept or image from a story and reference material.
 
 Provide the title, story, mood and any reference photos. Choose a layout from 01–36 or ask for a recommendation; request a concept, prompt, actual image or revision.
 
+## Visual examples
+
+Compare a hidden profile with a street scene that draws the eye into the distance.
+
+| **MOLT · Layout 33** | **The Last Stop · Layout 21** |
+| :---: | :---: |
+| [![MOLT · Layout 33](../previews/examples/molt.jpg)](../previews/examples/molt.jpg) | [![The Last Stop · Layout 21](../previews/examples/last-stop.jpg)](../previews/examples/last-stop.jpg) |
+| The gap between the butterfly wings reveals a face in profile. | The shelter and curb draw the eye from a yellow umbrella toward distant headlights. |
+
 ## 🖼️ Preview gallery
 
 Click any preview to see the full image.
