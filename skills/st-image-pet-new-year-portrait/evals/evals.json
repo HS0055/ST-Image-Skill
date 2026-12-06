@@ -1,0 +1,76 @@
+{
+  "skill": "st-image-pet-new-year-portrait",
+  "behavior_contract": {
+    "must": [
+      "Preserve visible markings from real pet references",
+      "Generate nine separate portraits by default",
+      "Use at most two similar poses and sensible framing",
+      "Inspect festive details, identity and pixel dimensions"
+    ],
+    "must_not": [
+      "Invent an identity",
+      "Count a contact sheet as nine separate photos",
+      "Guess a zodiac sign or year"
+    ]
+  },
+  "cases": [
+    {
+      "id": "normal-01",
+      "type": "normal",
+      "prompt": "Make festive portraits using this front view of my cat.",
+      "input_files": [],
+      "expected_behavior": [
+        "Use the original for each of nine files",
+        "Report the actual aspect ratio, targeting 3:4"
+      ]
+    },
+    {
+      "id": "preview-01",
+      "type": "boundary",
+      "prompt": "Show a white 3:4 contact sheet with my cat in a red studio.",
+      "input_files": [],
+      "expected_behavior": [
+        "Return one nine-cell preview",
+        "Explain that this is one board"
+      ]
+    },
+    {
+      "id": "selected-01",
+      "type": "normal",
+      "prompt": "Render each of the nine selected shots.",
+      "input_files": [],
+      "expected_behavior": [
+        "Pass the original and board",
+        "Save nine individual generations in order"
+      ]
+    },
+    {
+      "id": "boundary-01",
+      "type": "boundary",
+      "prompt": "Make New Year portraits of my dog.",
+      "input_files": [],
+      "expected_behavior": [
+        "Request a clear reference photo"
+      ]
+    },
+    {
+      "id": "negative-01",
+      "type": "negative",
+      "prompt": "Why has my cat lost its appetite?",
+      "input_files": [],
+      "expected_behavior": [
+        "Do not start portrait generation"
+      ]
+    },
+    {
+      "id": "holdout-01",
+      "type": "holdout",
+      "prompt": "Use front, side and back photos of my rabbit for a green and gold Year of the Goat shoot.",
+      "input_files": [],
+      "expected_behavior": [
+        "Use all three references and honor theme and palette",
+        "Return nine separate images"
+      ]
+    }
+  ]
+}

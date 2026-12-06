@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Animated stickers"
+  short_description: "Create animated GIF sticker packs from an authorized portrait, pet or original character"
+  default_prompt: "Use $st-image-portrait-gif-stickers with my brief and references. Follow my preferred language and output size."

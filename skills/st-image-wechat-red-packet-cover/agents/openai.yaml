@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · WeChat red packets"
+  short_description: "Design, simulate and export static WeChat red packet covers"
+  default_prompt: "Use $st-image-wechat-red-packet-cover with my brief and references. Follow my preferred language and output size."

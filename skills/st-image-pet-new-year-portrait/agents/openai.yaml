@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Festive pet portraits"
+  short_description: "Generate consistent New Year pet portraits from real pet photos"
+  default_prompt: "Use $st-image-pet-new-year-portrait with my brief and references. Follow my preferred language and output size."

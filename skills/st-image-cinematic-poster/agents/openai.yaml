@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Cinematic posters"
+  short_description: "Design a film poster using 36 numbered layouts"
+  default_prompt: "Use $st-image-cinematic-poster with my brief and references. Follow my preferred language and output size."

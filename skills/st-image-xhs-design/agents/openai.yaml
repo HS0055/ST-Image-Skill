@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Social carousels"
+  short_description: "Create a coordinated cover and carousel for REDnote or other social platforms"
+  default_prompt: "Use $st-image-xhs-design with my brief and references. Follow my preferred language and output size."

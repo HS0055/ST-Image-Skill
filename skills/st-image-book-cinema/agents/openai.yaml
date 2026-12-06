@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Books to cinema"
+  short_description: "Turn a book, passage or story into an original cinematic poster"
+  default_prompt: "Use $st-image-book-cinema with my brief and references. Follow my preferred language and output size."

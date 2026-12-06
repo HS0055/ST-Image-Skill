@@ -1,0 +1,4 @@
+interface:
+  display_name: "ST-Image · Creative covers"
+  short_description: "Design a creative cover from a photo using 99 numbered styles"
+  default_prompt: "Use $st-image-versatile-cover-designer with my brief and references. Follow my preferred language and output size."

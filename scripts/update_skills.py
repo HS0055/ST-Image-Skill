@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Safely sync installed ST-Image skills with the latest collection checkout."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from install_skills import ROOT, SKILLS
+
+LANG = "en"
+
+
+def message(hy, en):
+    return en if LANG == "en" else hy
+
+
+def git(*args, check=True):
+    return subprocess.run(
+        ["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=check
+    )
+
+
+def refresh_checkout():
+    if git("status", "--porcelain").stdout.strip():
+        raise RuntimeError(message("Պահոցում կան չգրանցված փոփոխություններ։ Պահուստավորեք դրանք նախքան թարմացումը։", "The checkout has uncommitted or untracked changes. Back up and resolve them before updating."))
+    before = git("rev-parse", "HEAD").stdout.strip()
+    result = git("pull", "--ff-only", check=False)
+    if result.returncode:
+        raise RuntimeError(message("Ստուգեք կապը, ճյուղն ու հեռավոր պահոցը։ \n", "Could not update the checkout; check the network, branch, and remote:\n") + result.stderr.strip())
+    after = git("rev-parse", "HEAD").stdout.strip()
+    print(message("Պահոցը՝ " + ("թարմացվեց" if after != before else "արդիական է"), "Repository: " + ("updated" if after != before else "already up to date")), flush=True)
+    if before != after:
+        # Run the freshly downloaded updater and installer definitions, not stale code.
+        os.execv(sys.executable, [sys.executable, str(ROOT / "scripts/update_skills.py"), "--local", *sys.argv[1:]])
+
+
+def digest_directory(path):
+    digest = hashlib.sha256()
+    for item in sorted(path.rglob("*")):
+        rel = item.relative_to(path).as_posix()
+        if "__pycache__" in item.parts or item.name == ".DS_Store" or item.suffix == ".pyc":
+            continue
+        if item.is_symlink():
+            value = ("link:" + os.readlink(item)).encode()
+        elif item.is_file():
+            value = hashlib.sha256(item.read_bytes()).digest()
+        else:
+            continue
+        digest.update(rel.encode("utf-8") + b"\0" + value + b"\0")
+    return digest.hexdigest()
+
+
+def make_stage(skill, dest):
+    stage = Path(tempfile.mkdtemp(prefix=".st-image-stage-", dir=dest))
+    try:
+        for item in skill["items"]:
+            source = skill["source"] / item
+            if source.is_dir():
+                shutil.copytree(source, stage / item, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+            else:
+                shutil.copy2(source, stage / item)
+    except Exception:
+        shutil.rmtree(stage)
+        raise
+    return stage
+
+
+def looks_like_previous_install(name, target):
+    """Recognize an unmodified SKILL.md from this checkout's Git history."""
+    candidate = target / "SKILL.md"
+    if candidate.is_symlink() or not candidate.is_file():
+        return False
+    skill_file = SKILLS[name]["source"] / "SKILL.md"
+    local = candidate.read_bytes()
+    if local == skill_file.read_bytes():
+        return True
+    relative = skill_file.relative_to(ROOT).as_posix()
+    commits = git("log", "--format=%H", "--", relative, check=False)
+    if commits.returncode:
+        return False
+    for revision in commits.stdout.splitlines():
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{revision}:{relative}"], capture_output=True
+        )
+        if result.returncode == 0 and result.stdout == local:
+            return True
+    return False
+
+
+def save_state(path, state):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp = tempfile.mkstemp(prefix=".st-image-state-", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(state, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.replace(temp, path)
+    finally:
+        if os.path.exists(temp):
+            os.unlink(temp)
+
+
+def update(destination, adopt):
+    destination = destination.expanduser().absolute()
+    destination.mkdir(parents=True, exist_ok=True)
+    state_path = destination.parent / (destination.name + ".st-image.json")
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
+    if not isinstance(state, dict) or any(not isinstance(k, str) or not isinstance(v, str) for k, v in state.items()):
+        raise ValueError(message(f"Թարմացման գրառումը սխալ է՝ {state_path}", f"Invalid update state: {state_path}"))
+    backup_root = destination.parent / "st-image-backups"
+    backup_dir = None
+    changed = []
+    skipped = []
+    for name, skill in SKILLS.items():
+        target = destination / name
+        if target.is_symlink() or (target.exists() and not target.is_dir()):
+            skipped.append(name + message(" (սովորական պանակ չէ)", " (not a regular directory)"))
+            continue
+        exists = target.exists()
+        if exists and name not in state and name not in adopt and not looks_like_previous_install(name, target):
+            skipped.append(name + message(" (աղբյուրը չհաստատվեց)", " (source could not be verified)"))
+            continue
+        stage = make_stage(skill, destination)
+        try:
+            desired = digest_directory(stage)
+            if exists and state.get(name) == desired:
+                print(message(f"արդիական է՝ {name} (տեղական փոփոխությունները պահպանվել են)", f"Up to date: {name} (local edits preserved)"))
+                continue
+            if exists and digest_directory(target) == desired:
+                state[name] = desired
+                save_state(state_path, state)
+                print(message(f"արդիական է՝ {name}", f"Up to date: {name}"))
+                continue
+            if exists:
+                if backup_dir is None:
+                    backup_root.mkdir(parents=True, exist_ok=True)
+                    backup_dir = Path(tempfile.mkdtemp(prefix="backup-", dir=backup_root))
+                backup = backup_dir / name
+                shutil.move(str(target), str(backup))
+                try:
+                    os.replace(stage, target)
+                except Exception:
+                    shutil.move(str(backup), str(target))
+                    raise
+                print(message(f"թարմացվեց՝ {name}։ Պահուստային պատճեն՝ {backup}", f"Updated: {name}; backup: {backup}"))
+            else:
+                os.replace(stage, target)
+                print(message(f"Տեղադրվեց՝ {name}", f"Installed: {name}"))
+            state[name] = desired
+            save_state(state_path, state)
+            changed.append(name)
+        finally:
+            if stage.exists():
+                shutil.rmtree(stage)
+    if skipped:
+        print(message("\nԱնփոփոխ մնացին՝ ", "\nPreserved and skipped:"))
+        for item in skipped:
+            print("- " + item)
+        print(message("Ստուգեք պանակը։ Պահուստավորելու ու փոխարինելու համար նշեք --adopt SKILL_NAME։", "Inspect the directory first. If it belongs to this collection and you agree to back it up and replace it, use --adopt SKILL_NAME."))
+    print(message(f"\nՏեղադրվեց կամ թարմացվեց {len(changed)} գործիք, բաց թողնվեց {len(skipped)}։ Բացեք նոր զրույց Codex-ում։", f"\nDone: {len(changed)} installed or updated, {len(skipped)} skipped. Start a new Codex conversation."))
+
+
+def main():
+    global LANG
+    parser = argparse.ArgumentParser(description="Update ST-Image")
+    parser.add_argument("--destination", type=Path, default=Path.home() / ".codex" / "skills", help="Install directory")
+    parser.add_argument("--adopt", action="append", default=[], choices=SKILLS, help="Back up and replace a verified existing skill")
+    parser.add_argument("--local", action="store_true", help="Sync this checkout without fetching")
+    parser.add_argument("--lang", choices=("en", "hy"), default="en", help="Output language (default en, Armenian hy)")
+    args = parser.parse_args()
+    LANG = args.lang
+    try:
+        if not args.local:
+            refresh_checkout()
+        update(args.destination, set(args.adopt))
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        print(message(f"Թարմացումը ձախողվեց՝ {error}", f"Update failed: {error}"), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
